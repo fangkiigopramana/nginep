@@ -18,8 +18,8 @@ return new class extends Migration
             $table->string('name');
             $table->string('slug')->unique();
             $table->string('thumbnail');
-            $table->foreignIdFor(City::class, 'city_id')->constrained();
-            $table->foreignIdFor(Category::class, 'category_id')->constrained();
+            $table->foreignIdFor(City::class, 'city_id')->constrained()->cascadeOnDelete();
+            $table->foreignIdFor(Category::class, 'category_id')->constrained()->cascadeOnDelete();
             $table->text('description');
             $table->integer('price');
             $table->text('address');

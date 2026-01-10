@@ -11,7 +11,9 @@ class Room extends Model
         'name',
         'room_type',
         'square_feet',
+        'price_monthly',
         'is_available',
+        'capacity'
     ];
 
     public function boardingHouse()
