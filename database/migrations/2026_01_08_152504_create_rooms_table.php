@@ -20,6 +20,7 @@ return new class extends Migration
             $table->integer('price_monthly');
             $table->integer('capacity');
             $table->boolean('is_available');
+            $table->softDeletes();
             $table->timestamps();
         });
     }

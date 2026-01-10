@@ -68,7 +68,8 @@ class BoardingHouseForm
                                     ->schema([
                                         TextInput::make('name')
                                             ->required(),
-                                        TextInput::make('room_type')
+                                        Select::make('room_type')
+                                            ->options(config('data.room_type'))
                                             ->required(),
                                         TextInput::make('square_feet')
                                             ->numeric()
