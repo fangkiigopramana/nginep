@@ -27,6 +27,8 @@ class BoardingHouseForm
                                 FileUpload::make('thumbnail')
                                     ->image()
                                     ->directory('categories')
+                                    ->disk('public')
+                                    ->visibility('public')
                                     ->columnSpanFull(),
                                 TextInput::make('name')
                                     ->required()
@@ -54,6 +56,8 @@ class BoardingHouseForm
                                     ->schema([
                                         FileUpload::make('image')
                                             ->image()
+                                            ->disk('public')
+                                            ->visibility('public')
                                             ->directory('bonuses'),
                                         TextInput::make('name')
                                             ->required(),
@@ -87,6 +91,8 @@ class BoardingHouseForm
                                             ->relationship('images')
                                             ->schema([
                                                 FileUpload::make('image')
+                                                    ->disk('public')
+                                                    ->visibility('public')
                                                     ->image()
                                                     ->directory('rooms'),
                                             ])

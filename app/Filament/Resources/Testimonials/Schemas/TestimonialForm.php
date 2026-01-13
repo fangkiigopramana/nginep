@@ -28,6 +28,8 @@ class TestimonialForm
                     ->required(),
                 FileUpload::make('photo')
                     ->image()
+                    ->disk('public')
+                    ->visibility('public')
                     ->directory('testimonials'),
             ]);
     }

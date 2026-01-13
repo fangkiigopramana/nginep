@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Transactions\Schemas;
 
+use Carbon\Carbon;
 use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
@@ -14,7 +15,12 @@ class TransactionForm
         return $schema
             ->components([
                 TextInput::make('code')
-                    ->required(),
+                    ->default(function () {
+                        return 'TRC' . Carbon::now()->format('YmdHis') . random_int(10, 99);
+                    })
+                    ->disabled()
+                    ->dehydrated(false)
+                    ->label('Transaction Code'),
                 Select::make('boarding_house_id')
                     ->relationship('boardingHouse', 'name')
                     ->required(),

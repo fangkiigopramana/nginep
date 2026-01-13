@@ -15,6 +15,8 @@ class CategoryForm
             ->components([
                 FileUpload::make('image')
                     ->image()
+                    ->disk('public')
+                    ->visibility('public')
                     ->directory('categories')
                     ->required()
                     ->columnSpan(2),
