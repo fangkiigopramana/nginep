@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Models\Room;
 use App\Models\BoardingHouse;
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -31,9 +32,20 @@ class Transaction extends Model
     {
         return $this->belongsTo(BoardingHouse::class);
     }
-    
+
     public function room()
     {
         return $this->belongsTo(Room::class);
+    }
+
+    protected static function booted()
+    {
+        static::creating(function ($model) {
+            if (empty($model->code)) {
+                $model->code = 'TRC'
+                    . Carbon::now()->format('YmdHis')
+                    . random_int(10, 99);
+            }
+        });
     }
 }

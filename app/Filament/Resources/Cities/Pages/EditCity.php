@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\Cities\Pages;
 
 use App\Filament\Resources\Cities\CityResource;
+use Filament\Actions\Action;
 use Filament\Actions\DeleteAction;
 use Filament\Resources\Pages\EditRecord;
 
@@ -13,6 +14,10 @@ class EditCity extends EditRecord
     protected function getHeaderActions(): array
     {
         return [
+            Action::make('back')
+            ->label('Back')
+            ->icon('heroicon-o-arrow-left')
+            ->url(fn () => static::getResource()::getUrl('index')),
             DeleteAction::make(),
         ];
     }
