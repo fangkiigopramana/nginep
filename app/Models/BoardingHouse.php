@@ -41,7 +41,7 @@ class BoardingHouse extends Model
         return $this->hasMany(Bonus::class); 
     }
 
-    public function testimonial()
+    public function testimonials()
     {
         return $this->hasMany(Testimonial::class);
     }
