@@ -16,7 +16,7 @@
         <div class="swiper-wrapper">
             @foreach ($categories as $category)
                 <div class="swiper-slide !w-fit pb-[30px]">
-                    <a href="categories.html" class="card">
+                    <a href="{{ route('find.index', ['category' => $category->slug])}}" class="card">
                         <div
                             class="flex flex-col items-center w-[120px] shrink-0 rounded-[40px] p-4 pb-5 gap-3 bg-white shadow-[0px_12px_30px_0px_#0000000D] text-center">
                             <div class="w-[70px] h-[70px] rounded-full flex shrink-0 overflow-hidden">
@@ -48,7 +48,7 @@
             <div class="swiper-wrapper">
                 @foreach ($popular_boarding_house as $popular)
                     <div class="swiper-slide !w-fit">
-                        <a href="details.html" class="card">
+                        <a href="{{ route('boarding-house.show', ['boarding_house' => $popular->slug])}}" class="card">
                             <div
                                 class="flex flex-col w-[250px] shrink-0 rounded-[30px] border border-[#F1F2F6] p-4 pb-5 gap-[10px] hover:border-[#91BF77] transition-all duration-300">
                                 <div class="flex w-full h-[150px] shrink-0 rounded-[30px] bg-[#D9D9D9] overflow-hidden">

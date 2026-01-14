@@ -31,4 +31,9 @@ class HomeController extends Controller
         $boarding_houses = $this->boardingHouseRepository->getAllBoardingHouses();
         return view('pages.home', compact('categories', 'popular_boarding_house', 'cities','boarding_houses'));
     }
+
+    public function show()
+    {
+        return view('pages.detail');
+    }
 }
