@@ -32,7 +32,7 @@ class BoardingHouseController extends Controller
         $popular_boarding_house = $this->boardingHouseRepository->getPopularBoardingHouses();
         $cities = $this->cityRepository->getAllCities(6);
         $boarding_houses = $this->boardingHouseRepository->getAllBoardingHouses();
-        return view('pages.home', compact('categories', 'popular_boarding_house', 'cities','boarding_houses'));
+        return view('pages.home', compact('categories', 'popular_boarding_house', 'cities', 'boarding_houses'));
     }
 
     /**
@@ -82,5 +82,22 @@ class BoardingHouseController extends Controller
     public function destroy(string $id)
     {
         //
+    }
+
+    /**
+     * Display rooms available.
+     */
+    public function roomsAvailable(Request $request)
+    {
+        $boarding_house = $this->boardingHouseRepository->getBoardingHouseBySlug($request->slug);
+        return view('pages.room_available', compact('boarding_house'));
+    }
+
+    /**
+     * Display rooms available.
+     */
+    public function custInformation(Request $request)
+    {
+        return view('pages.cust_information');
     }
 }
